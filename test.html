@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>freelance rates · bots & mini apps</title>
+  <style>
+    /* minimalist modern reset + base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      padding: 2rem 1.5rem;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      max-width: 1100px;
+      margin: 0 auto;
+      background-color: #fafafa;
+      color: #1a1a1a;
+    }
+
+    /* theme toggle */
+    .theme-toggle {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 2rem;
+    }
+
+    .theme-btn {
+      background: transparent;
+      border: 1px solid currentColor;
+      border-radius: 40px;
+      padding: 0.4rem 1rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      transition: 0.2s;
+      color: inherit;
+      background-color: transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .theme-btn:hover {
+      opacity: 0.7;
+    }
+
+    /* dark theme variables */
+    body.dark {
+      background-color: #121212;
+      color: #ececec;
+    }
+
+    body.dark .card {
+      background-color: #1e1e1e;
+      border-color: #2d2d2d;
+    }
+
+    body.dark .price-tag {
+      background-color: #2a2a2a;
+      color: #b1e3a0;
+    }
+
+    body.dark .badge {
+      background-color: #2a2a2a;
+      color: #c6c6c6;
+    }
+
+    /* layout */
+    h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.4rem;
+    }
+
+    .subhead {
+      font-size: 1rem;
+      color: #666;
+      margin-bottom: 2.5rem;
+      border-left: 4px solid #aaa;
+      padding-left: 1rem;
+    }
+
+    body.dark .subhead {
+      color: #aaa;
+      border-left-color: #555;
+    }
+
+    section {
+      margin-bottom: 3.5rem;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 550;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-desc {
+      font-size: 0.9rem;
+      background-color: rgba(0,0,0,0.02);
+      padding: 1rem 1.2rem;
+      border-radius: 18px;
+      margin-bottom: 1.8rem;
+      border: 1px solid #eaeaea;
+    }
+
+    body.dark .section-desc {
+      background-color: #1a1a1a;
+      border-color: #333;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #e0e0e0;
+      border-radius: 24px;
+      padding: 1.3rem 1.2rem;
+      transition: transform 0.1s ease, box-shadow 0.2s;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.01);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+      transform: translateY(-2px);
+    }
+
+    body.dark .card:hover {
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+
+    .item-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .item-name {
+      font-weight: 570;
+      font-size: 1.05rem;
+    }
+
+    .price-tag {
+      background-color: #f0f0f0;
+      padding: 0.25rem 0.8rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-weight: 550;
+      color: #1e4a2b;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    body.dark .price-tag {
+      color: #b5e5a0;
+    }
+
+    .item-desc {
+      font-size: 0.88rem;
+      opacity: 0.75;
+      margin-top: 0.2rem;
+      line-height: 1.4;
+    }
+
+    .badge {
+      background-color: #f0f0f0;
+      border-radius: 30px;
+      padding: 0.2rem 0.9rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      display: inline-block;
+      width: fit-content;
+      margin-top: 0.8rem;
+      color: #333;
+      border: none;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #ddd;
+      margin: 2rem 0 1.5rem;
+    }
+
+    body.dark hr {
+      border-top-color: #333;
+    }
+
+    .footnote {
+      font-size: 0.8rem;
+      opacity: 0.5;
+      margin-top: 2.5rem;
+      text-align: right;
+    }
+
+    /* emoji spacing */
+    h2 span {
+      font-size: 1.6rem;
+    }
+
+    /* mobile */
+    @media (max-width: 500px) {
+      body { padding: 1.5rem 1rem; }
+      h1 { font-size: 1.8rem; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="theme-toggle">
+    <button class="theme-btn" id="themeSwitcher" aria-label="switch theme">🌓 dark / light</button>
+  </div>
+
+  <h1>freelance rates · bots & mini apps</h1>
+  <div class="subhead">python / aiogram · html/css · telegram mini apps</div>
+
+  <!-- TELEGRAM BOTS SECTION -->
+  <section>
+    <h2><span>🤖</span> Telegram bots (Python / Aiogram)</h2>
+
+    <!-- easy -->
+    <div style="margin-bottom: 1.2rem;"><span class="badge">easy — build 'em and ghost 'em</span></div>
+    <div class="grid">
+      <div class="card"><div class="item-header"><span class="item-name">Echo / Welcome bot</span><span class="price-tag">$15–30</span></div><div class="item-desc">auto‑reply, greet new users</div></div>
+      <div class="card"><div class="item-header"><span class="item-name">Crypto / Weather bot</span><span class="price-tag">$20–40</span></div><div class="item-desc">fetch rates / forecast from API</div></div>
+      <div class="card"><div class="item-header"><span class="item-name">Scheduler bot</span><span class="price-tag">$25–50</span></div><div class="item-desc">auto‑posting at set times</div></div>
+      <div class="card"><div class="item-header"><span class="item-name">Feedback collector</span><span class="price-tag">$30–50</span></div><div class="item-desc">forward messages / reviews</div></div>
+    </div>
+
+    <!-- mid-tier -->
+    <div style="margin: 1.8rem 0 1.2rem;"><span class="badge">mid‑tier — logic + db</span></div>
+    <div class="grid">
+      <div class="card"><div class="item-header"><span class="item-name">Quiz / Form bot</span><span class="price-tag">$50–80</span></div><div class="item-desc">exports to Excel/Google Sheets</div></div>
+      <div class="card"><div class="item-header"><span class="item-name">Product catalog bot</span><span class="price-tag">$80–150</span></div><div class="item-desc">cart + checkout flow</div></div>
+      <div class="card"><div class="item-header"><span class="item-name">Admin panel bot</span><span class="price-tag">$150–250</span></div><div class="item-desc">manage content, users</div></div>
+      <div class="card"><div class="item-header"><span class="item-name">Blog / Channel bot</span><span class="price-tag">$100–200</span></div><div class="item-desc">auto‑posting + stats</div></div>
+      <div class="card"><div class="item-header"><span class="item-name">Parser bot</span><span class="price-tag">$100–250</span></div><div class="item-desc">scrape sites, send to TG</div></div>
+    </div>
+
+    <!-- complex -->
+    <div style="margin: 1.8rem 0 1.2rem;"><span class="badge">complex — integrations, payments</span></div>
+    <div class="grid">
+      <div class="card"><div class="item-header"><span class="item-name">Payment bot</span><span class="price-tag">$200–400</span></div><div class="item-desc">CryptoBot / YooKassa / Telegram Stars</div></div>
+      <div class="card"><div class="item-header"><span class="item-name">Multiplayer game</span><span class="price-tag">$300–600</span></div><div class="item-desc">clicker, RPG, farm</div></div>
+      <div class="card"><div class="item-header"><span class="item-name">Business bot</span><span class="price-tag">$400–800</span></div><div class="item-desc">CRM logic, booking, reminders</div></div>
+      <div class="card"><div class="item-header"><span class="item-name">Aggregator bot</span><span class="price-tag">$500–1000+</span></div><div class="item-desc">scrapes multiple sources</div></div>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- MINI APPS SECTION -->
+  <section>
+    <h2><span>📱</span> Telegram Mini Apps (WebApp) — separate pricing</h2>
+    <div class="section-desc">A Mini App is basically a website inside Telegram (HTML/CSS/JS) that talks to the bot. It’s priced higher 'cause it’s got a proper UI.</div>
+
+    <!-- simple mini apps -->
+    <div style="margin-bottom: 1.2rem;"><span class="badge">simple — landing pages + forms</span></div>
+    <div class="grid">
+      <div class="card"><div class="item-header"><span class="item-name">One‑page biz card</span><span class="price-tag">$50–100</span></div><div class="item-desc">simple HTML, sends data to bot</div></div>
+      <div class="card"><div class="item-header"><span class="item-name">Contact form</span><span class="price-tag">$80–150</span></div><div class="item-desc">name, phone, comment → bot</div></div>
+      <div class="card"><div class="item-header"><span class="item-name">Poll / Quiz</span><span class="price-tag">$100–200</span></div><div class="item-desc">multiple choice, bot gets result</div></div>
+    </div>
+
+    <!-- mid-tier mini apps -->
+    <div style="margin: 1.8rem 0 1.2rem;"><span class="badge">mid‑tier — shops, catalogs</span></div>
+    <div class="grid">
+      <div class="card"><div class="item-header"><span class="item-name">Product catalog + filters</span><span class="price-tag">$200–400</span></div><div class="item-desc">grid view, category search, cart</div></div>
+      <div class="card"><div class="item-header"><span class="item-name">Cart + checkout</span><span class="price-tag">$300–500</span></div><div class="item-desc">full order flow (no online payment)</div></div>
+      <div class="card"><div class="item-header"><span class="item-name">User dashboard</span><span class="price-tag">$300–600</span></div><div class="item-desc">orders, bonuses, history</div></div>
+      <div class="card"><div class="item-header"><span class="item-name">Booking calendar</span><span class="price-tag">$400–700</span></div><div class="item-desc">pick date/time, confirm</div></div>
+    </div>
+
+    <!-- complex mini apps -->
+    <div style="margin: 1.8rem 0 1.2rem;"><span class="badge">complex — full‑blown webapps</span></div>
+    <div class="grid">
+      <div class="card"><div class="item-header"><span class="item-name">Mini App + online payments</span><span class="price-tag">$600–1200</span></div><div class="item-desc">full store, crypto / cards</div></div>
+      <div class="card"><div class="item-header"><span class="item-name">Canvas game</span><span class="price-tag">$800–2000</span></div><div class="item-desc">clicker, arcade, leaderboard</div></div>
+      <div class="card"><div class="item-header"><span class="item-name">Stats dashboard</span><span class="price-tag">$1000–2500</span></div><div class="item-desc">charts, analytics for traders/admins</div></div>
+      <div class="card"><div class="item-header"><span class="item-name">Social Mini App</span><span class="price-tag">$1500–4000+</span></div><div class="item-desc">feed, posts, comments – mini social network</div></div>
+    </div>
+  </section>
+
+  <div class="footnote">prices · usd · freelance benchmark 2026</div>
+
+  <script>
+    (function() {
+      const themeBtn = document.getElementById('themeSwitcher');
+      const body = document.body;
+
+      // check for saved preference
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'dark') {
+        body.classList.add('dark');
+      }
+
+      themeBtn.addEventListener('click', () => {
+        body.classList.toggle('dark');
+        if (body.classList.contains('dark')) {
+          localStorage.setItem('theme', 'dark');
+        } else {
+          localStorage.setItem('theme', 'light');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
